@@ -40,10 +40,30 @@ export default function ApiStatusChecker({ children }) {
   // Loading state
   if (checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[#391F10] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-gray-500 mt-4 text-sm">Connecting to server...</p>
+      <div className="min-h-screen bg-[#faf6f3]" aria-busy="true" aria-label="Loading store">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="mb-8 flex items-center justify-between border-b border-[#eadfd6] pb-5">
+            <div className="h-8 w-32 animate-pulse rounded bg-[#e9ddd4]" />
+            <div className="hidden gap-6 sm:flex">
+              {[1, 2, 3, 4].map((item) => (
+                <div key={item} className="h-4 w-16 animate-pulse rounded bg-[#eee5de]" />
+              ))}
+            </div>
+            <div className="h-9 w-9 animate-pulse rounded-full bg-[#eee5de]" />
+          </div>
+
+          <div className="mb-10 aspect-[16/7] min-h-56 w-full animate-pulse rounded-2xl bg-[#eee5de] sm:min-h-72" />
+
+          <div className="mb-5 h-7 w-48 animate-pulse rounded bg-[#e9ddd4]" />
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {[1, 2, 3, 4].map((item) => (
+              <div key={item}>
+                <div className="aspect-[3/4] animate-pulse rounded-xl bg-[#eee5de]" />
+                <div className="mt-3 h-4 w-3/4 animate-pulse rounded bg-[#e9ddd4]" />
+                <div className="mt-2 h-4 w-1/3 animate-pulse rounded bg-[#eee5de]" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     )
